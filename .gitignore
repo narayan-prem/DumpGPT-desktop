@@ -1,0 +1,6 @@
+node_modules/
+dist/
+release/
+*.dmg
+*.exe
+.DS_Store

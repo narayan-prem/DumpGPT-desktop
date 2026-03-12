@@ -1,0 +1,46 @@
+<svg width="520" height="160" viewBox="0 0 520 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dumpgpt-cyan" x1="108" y1="80" x2="372" y2="80" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#12C6C1"/>
+      <stop offset="1" stop-color="#6BF0E6"/>
+    </linearGradient>
+    <linearGradient id="dumpgpt-ice" x1="26" y1="18" x2="106" y2="102" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#C8D4E6"/>
+    </linearGradient>
+    <filter id="dumpgpt-cyan-glow" x="74" y="0" width="338" height="160" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+      <feGaussianBlur stdDeviation="7" result="effect1_foregroundBlur"/>
+    </filter>
+    <filter id="dumpgpt-ice-glow" x="0" y="0" width="132" height="126" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+      <feGaussianBlur stdDeviation="5" result="effect1_foregroundBlur"/>
+    </filter>
+  </defs>
+
+  <circle cx="66" cy="66" r="24" fill="#E6EEF8" fill-opacity="0.28"/>
+  <circle cx="342" cy="82" r="34" fill="#35E0D6" fill-opacity="0.18"/>
+
+  <g filter="url(#dumpgpt-ice-glow)">
+    <path d="M66 18L92 33V63L66 78L40 63V33L66 18Z" stroke="url(#dumpgpt-ice)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M66 34L78 41V55L66 62L54 55V41L66 34Z" stroke="url(#dumpgpt-ice)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M54 41L78 55" stroke="url(#dumpgpt-ice)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M78 41L54 55" stroke="url(#dumpgpt-ice)" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <g filter="url(#dumpgpt-cyan-glow)" stroke="url(#dumpgpt-cyan)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M118 58C150 63 183 65 223 65" stroke-width="8"/>
+    <path d="M118 82H229" stroke-width="8"/>
+    <path d="M118 106C150 101 183 99 223 99" stroke-width="8"/>
+    <path d="M223 65L251 82L223 99" stroke-width="8"/>
+
+    <path d="M288 38H387" stroke-width="8"/>
+    <path d="M320 25H355V38" stroke-width="8"/>
+    <path d="M301 49H374L366 118C365 127 358 134 349 134H326C317 134 310 127 309 118L301 49Z" stroke-width="8"/>
+    <path d="M325 69V109" stroke-width="8"/>
+    <path d="M338 69V109" stroke-width="8"/>
+    <path d="M351 69V109" stroke-width="8"/>
+  </g>
+</svg>
