@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import {
   assessChatGPTConnection,
   assessClaudeConnection,
-  findDeepFileInputNodeId,
 } from '../provider-logic';
 
 describe('provider connection logic', () => {
@@ -60,30 +59,5 @@ describe('provider connection logic', () => {
       connected: true,
       note: 'Claude popup ready',
     });
-  });
-});
-
-describe('Gemini deep DOM file input discovery', () => {
-  it('finds a hidden file input nested in shadow roots', () => {
-    const nodeId = findDeepFileInputNodeId({
-      nodeName: 'HTML',
-      children: [{
-        nodeName: 'BODY',
-        shadowRoots: [{
-          nodeName: 'DIV',
-          children: [{
-            nodeId: 77,
-            nodeName: 'INPUT',
-            attributes: ['type', 'file', 'name', 'Filedata', 'multiple', ''],
-          }],
-        }],
-      }],
-    });
-
-    expect(nodeId).toBe(77);
-  });
-
-  it('returns null when no file input exists', () => {
-    expect(findDeepFileInputNodeId({ nodeName: 'HTML', children: [{ nodeName: 'BODY' }] })).toBeNull();
   });
 });

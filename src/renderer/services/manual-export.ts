@@ -12,7 +12,6 @@ import {
   collectCustomGptConversations,
 } from '../../shared/services/source-audit';
 import { buildClaudeSeedChat } from '../../shared/services/claude-seed-chat';
-import { buildGemInstructions } from '../../shared/services/gemini-instructions';
 import { TARGET_ITEM_LABELS, TARGET_LABELS } from '../../shared/target-config';
 
 interface ManualExportOptions {
@@ -145,12 +144,8 @@ function renderReadme(
     '',
     '## What To Upload',
     `- Each project folder contains markdown files ready to upload into a ${TARGET_LABELS[target]} ${TARGET_ITEM_LABELS[target]} knowledge area.`,
-    target === 'claude'
-      ? '- Each Claude project folder also includes `seed-chats/*.prompt.md` files. Paste one prompt per conversation into a new Claude chat inside that project to create visible imported chat threads.'
-      : '- Gemini currently uses the manual kit and Gem knowledge files, not native imported chat threads.',
-    target === 'claude'
-      ? '- `memory/memory-import.md` contains the Claude memory text, if memory import was part of the plan.'
-      : '- `memory/memory-import.md` contains the personal context text you can reuse in Gemini saved info or instructions.',
+    '- Each Claude project folder also includes `seed-chats/*.prompt.md` files. Paste one prompt per conversation into a new Claude chat inside that project to create visible imported chat threads.',
+    '- `memory/memory-import.md` contains the Claude memory text, if memory import was part of the plan.',
     '- `reports/` contains inventories for unsupported or partial source data.',
     '',
     '## Project Status',
@@ -164,11 +159,7 @@ function renderReadme(
 
   lines.push('', '## Notes');
   lines.push('- ChatGPT conversation transcripts and custom instructions are included in this kit.');
-  lines.push(
-    target === 'claude'
-      ? '- ChatGPT memories are not exported separately; memory text is derived from custom instructions and conversation patterns.'
-      : '- Gemini does not expose a separate memory import; the kit includes memory text and each Gemini instruction file already folds that personalization into the Gem prompt.',
-  );
+  lines.push('- ChatGPT memories are not exported separately; memory text is derived from custom instructions and conversation patterns.');
 
   if (attachmentReferenceCount > 0) {
     lines.push(`- Attachment and image references were detected. ${TARGET_LABELS[target]} uploads still need to be handled manually.`);
@@ -187,10 +178,6 @@ function renderProjectInstructions(
   customInstructions?: string,
   memoryText?: string,
 ) {
-  if (target === 'gemini') {
-    return ['# Destination Instructions', '', buildGemInstructions({ description, customInstructions }, memoryText)].join('\n');
-  }
-
   const lines = [
     '# Destination Instructions',
     '',

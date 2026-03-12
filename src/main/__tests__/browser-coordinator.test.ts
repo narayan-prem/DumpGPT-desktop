@@ -19,7 +19,7 @@ describe('browser coordinator startup cleanup', () => {
       },
       {
         pid: 104,
-        command: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --user-data-dir=${userDataPath}/gemini-chrome-profile --app=https://gemini.google.com/app`,
+        command: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --user-data-dir=${userDataPath}/claude-chrome-profile --app=https://claude.ai`,
       },
       {
         pid: 105,
@@ -35,7 +35,7 @@ describe('browser coordinator startup cleanup', () => {
     const processIds = collectManagedProviderProcessIds(userDataPath, [
       {
         pid: 201,
-        command: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --remote-debugging-port=9334 --user-data-dir=${userDataPath}/gemini-chrome-profile --app=https://gemini.google.com/app`,
+        command: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --remote-debugging-port=9332 --user-data-dir=${userDataPath}/claude-chrome-profile --app=https://claude.ai`,
       },
     ]);
 

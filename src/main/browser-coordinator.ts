@@ -63,13 +63,6 @@ const PROVIDER_CONFIG: Record<ProviderName, ProviderConfig> = {
     pageHosts: ['claude.ai'],
     authHosts: ['accounts.google.com'],
   },
-  gemini: {
-    label: 'Gemini',
-    port: 9334,
-    homeUrl: 'https://gemini.google.com/app',
-    pageHosts: ['gemini.google.com'],
-    authHosts: ['accounts.google.com'],
-  },
 };
 
 const LOCK_CLIENT_SOURCE = `(() => {

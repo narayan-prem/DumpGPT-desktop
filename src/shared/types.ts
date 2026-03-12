@@ -238,12 +238,7 @@ export const CLAUDE_LIMITS = {
   MAX_CUSTOM_INSTRUCTIONS_LENGTH: 8000,
 } as const;
 
-export const GEMINI_LIMITS = {
-  MAX_FILES_PER_GEM: 10,
-  MAX_FILE_SIZE_BYTES: 100 * 1024 * 1024, // 100MB
-} as const;
-
-export type MigrationTarget = 'claude' | 'gemini';
+export type MigrationTarget = 'claude';
 
 // ─── Scraper / Dump Types ──────────────────────────────────────────────
 
@@ -264,9 +259,7 @@ export interface TargetConnectionStatus {
 }
 
 export type ClaudeConnectionStatus = TargetConnectionStatus;
-export type GeminiConnectionStatus = TargetConnectionStatus;
-
-export type ProviderName = 'chatgpt' | 'claude' | 'gemini';
+export type ProviderName = 'chatgpt' | 'claude';
 
 export type ProviderPopupStatus =
   | 'launching'
@@ -320,7 +313,7 @@ export interface AutomationProgressEvent {
 }
 
 export interface AuthNotice {
-  service: 'chatgpt' | 'claude' | 'gemini';
+  service: 'chatgpt' | 'claude';
   provider: 'google';
   title: string;
   message: string;

@@ -45,14 +45,14 @@ describe('provider popup state transitions', () => {
   });
 
   it('supports minimized steady state after automation', () => {
-    const locked = transitionProviderState(createInitialProviderState('gemini'), {
+    const locked = transitionProviderState(createInitialProviderState('claude'), {
       status: 'locked',
-      detail: 'Creating Gemini Gem',
+      detail: 'Creating Claude project',
       canTakeOver: true,
     });
     const minimized = transitionProviderState(locked, {
       status: 'minimized',
-      detail: 'Gemini popup minimized',
+      detail: 'Claude popup minimized',
     });
 
     expect(minimized.status).toBe('minimized');
