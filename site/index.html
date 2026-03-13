@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DumpGPT | Move from ChatGPT to Claude</title>
+    <meta
+      name="description"
+      content="Move ChatGPT projects, conversations, and context into Claude with a desktop migration tool that preserves structure and offers ZIP fallback."
+    />
+    <meta property="og:title" content="DumpGPT" />
+    <meta
+      property="og:description"
+      content="Move from ChatGPT to Claude without losing project structure."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./assets/dumpgpt-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <nav class="topbar">
+          <span class="brand-chip">Open-source desktop migration tool</span>
+          <div class="topbar-links">
+            <a href="#install">Install</a>
+            <a href="#workflow">Workflow</a>
+            <a href="#scope">Scope</a>
+            <a href="https://github.com/narayan-prem/DumpGPT-desktop">GitHub</a>
+          </div>
+        </nav>
+
+        <div class="hero-grid">
+          <section class="hero-copy">
+            <p class="eyebrow">ChatGPT to Claude, without flattening your work</p>
+            <h1>Move real ChatGPT projects and chats into Claude.</h1>
+            <p class="lede">
+              DumpGPT uses a controlled external-browser flow to scrape or import ChatGPT data,
+              preserve source project grouping, and create Claude projects with visible seeded chats.
+            </p>
+            <div class="cta-row">
+              <a class="button primary" href="#install">Install now</a>
+              <a class="button secondary" href="https://github.com/narayan-prem/DumpGPT-desktop">View source</a>
+            </div>
+            <ul class="signal-list">
+              <li>Preserves ChatGPT project grouping</li>
+              <li>ZIP import fallback when live scrape is unavailable</li>
+              <li>Creates Claude projects, files, seeded chats, and memory text</li>
+            </ul>
+          </section>
+
+          <aside class="hero-panel">
+            <img src="./assets/dumpgpt-logo.png" alt="DumpGPT logo" class="hero-logo" />
+            <div class="metric-grid">
+              <article>
+                <span class="metric-label">Source</span>
+                <strong>ChatGPT</strong>
+              </article>
+              <article>
+                <span class="metric-label">Destination</span>
+                <strong>Claude</strong>
+              </article>
+              <article>
+                <span class="metric-label">Fallback</span>
+                <strong>ZIP + manual kit</strong>
+              </article>
+              <article>
+                <span class="metric-label">Model</span>
+                <strong>Open source</strong>
+              </article>
+            </div>
+          </aside>
+        </div>
+      </header>
+
+      <main>
+        <section class="section" id="workflow">
+          <div class="section-heading">
+            <p class="eyebrow">How it works</p>
+            <h2>Three steps, not a giant export mess.</h2>
+          </div>
+          <div class="card-grid">
+            <article class="step-card">
+              <span class="step-index">01</span>
+              <h3>Connect</h3>
+              <p>
+                Open dedicated ChatGPT and Claude popups, or upload a ChatGPT export ZIP when live
+                scraping is not available.
+              </p>
+            </article>
+            <article class="step-card">
+              <span class="step-index">02</span>
+              <h3>Plan</h3>
+              <p>
+                DumpGPT linearizes conversations, preserves source project containers, and builds a
+                Claude-ready migration plan.
+              </p>
+            </article>
+            <article class="step-card">
+              <span class="step-index">03</span>
+              <h3>Dump</h3>
+              <p>
+                Claude projects are created, knowledge files are uploaded, and each transcript can
+                also be seeded into a visible Claude chat.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section section-emphasis" id="install">
+          <div class="section-heading">
+            <p class="eyebrow">Install</p>
+            <h2>Run it from source, npm, or a packaged desktop build.</h2>
+          </div>
+
+          <div class="install-grid">
+            <article class="install-card">
+              <h3>macOS / Linux</h3>
+              <pre><code>curl -fsSL https://raw.githubusercontent.com/narayan-prem/DumpGPT-desktop/main/scripts/install-source.sh | bash</code></pre>
+              <p>Installs Node if needed, clones the repo, installs dependencies, builds, and runs.</p>
+            </article>
+
+            <article class="install-card">
+              <h3>Windows PowerShell</h3>
+              <pre><code>irm https://raw.githubusercontent.com/narayan-prem/DumpGPT-desktop/main/scripts/install-source.ps1 | iex</code></pre>
+              <p>Uses `winget` for Node and Git when needed, then installs, builds, and launches.</p>
+            </article>
+
+            <article class="install-card">
+              <h3>npm</h3>
+              <pre><code>npm install -g dumpgpt-desktop
+dumpgpt</code></pre>
+              <p>Best for open-source runtime installs. Signed native binaries still remain the cleaner public path.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="scope">
+          <div class="section-heading">
+            <p class="eyebrow">Current scope</p>
+            <h2>What ships today.</h2>
+          </div>
+
+          <div class="scope-grid">
+            <article class="scope-card">
+              <h3>Supported</h3>
+              <ul>
+                <li>Live ChatGPT scraping</li>
+                <li>ChatGPT ZIP import fallback</li>
+                <li>ChatGPT source-project preservation</li>
+                <li>Claude project creation and file upload</li>
+                <li>Claude seeded visible chats</li>
+              </ul>
+            </article>
+
+            <article class="scope-card">
+              <h3>Partial</h3>
+              <ul>
+                <li>Attachment references are preserved in reports</li>
+                <li>Custom GPT conversation transcripts are archived</li>
+                <li>Claude memory text is derived from instructions and chat patterns</li>
+              </ul>
+            </article>
+
+            <article class="scope-card">
+              <h3>Why the browser popup model</h3>
+              <ul>
+                <li>Embedded auth is brittle</li>
+                <li>Real Chrome sessions avoid OAuth/embed blocks</li>
+                <li>Users can still take over or resume when needed</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="section section-cta">
+          <div>
+            <p class="eyebrow">Launch it</p>
+            <h2>Make the migration experience easy to share.</h2>
+            <p class="lede">
+              Put this landing page on GitHub Pages, point your README and social posts here, and
+              use GitHub Releases for binaries until a separate product site is ready.
+            </p>
+          </div>
+          <div class="cta-row">
+            <a class="button primary" href="https://github.com/narayan-prem/DumpGPT-desktop">Star the repo</a>
+            <a class="button secondary" href="https://github.com/narayan-prem/DumpGPT-desktop/issues">Report issues</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
