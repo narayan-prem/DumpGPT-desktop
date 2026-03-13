@@ -1,21 +1,42 @@
 {
   "name": "dumpgpt-desktop",
   "version": "0.1.0",
-  "private": true,
+  "private": false,
   "author": "Narayan",
   "description": "Desktop migration from ChatGPT to Claude",
   "main": "dist/main/index.js",
+  "bin": {
+    "dumpgpt": "./bin/dumpgpt.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "scripts/inject",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/narayan-prem/DumpGPT-desktop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/narayan-prem/DumpGPT-desktop/issues"
+  },
+  "homepage": "https://github.com/narayan-prem/DumpGPT-desktop#readme",
   "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
     "generate:icons": "node scripts/generate-icons.mjs",
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run clean && vite build",
+    "start": "electron .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "prepack": "npm run build",
     "dist": "npm run build && electron-builder",
     "dist:mac": "npm run build && electron-builder --mac",
     "dist:win": "npm run build && electron-builder --win"
   },
   "dependencies": {
+    "electron": "^33.0.0",
     "jszip": "^3.10.1",
     "puppeteer-core": "^24.5.0",
     "react": "^18.3.0",
@@ -26,7 +47,6 @@
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.0",
     "autoprefixer": "^10.4.19",
-    "electron": "^33.0.0",
     "electron-builder": "^25.0.0",
     "postcss": "^8.4.38",
     "tailwindcss": "^3.4.3",

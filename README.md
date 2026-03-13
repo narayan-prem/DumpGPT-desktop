@@ -2,6 +2,60 @@
 
 Desktop migration tool for moving ChatGPT conversation archives into Claude Projects through dedicated external Chrome popups.
 
+## Platform Support
+
+- macOS: supported from source and packaged Electron builds
+- Windows: supported from source and packaged Electron builds
+- Linux: supported from source; packaged Linux builds are not wired yet
+
+Runtime requirements:
+
+- Node.js 18+
+- Google Chrome or Chromium installed, or `CHROME_PATH` set
+
+## Install From Terminal
+
+### Source bootstrap (macOS / Linux)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/narayan-prem/DumpGPT-desktop/main/scripts/install-source.sh | bash
+```
+
+What it does:
+
+- checks for Node.js 18+
+- installs Node.js with Homebrew or `nvm` when missing
+- clones or updates the repo into `~/.local/share/dumpgpt-desktop`
+- installs dependencies
+- builds the app
+- launches DumpGPT from the terminal
+
+### Source bootstrap (Windows PowerShell)
+
+```powershell
+irm https://raw.githubusercontent.com/narayan-prem/DumpGPT-desktop/main/scripts/install-source.ps1 | iex
+```
+
+What it does:
+
+- checks for Node.js 18+
+- installs Node.js with `winget` when missing
+- checks for `git`
+- installs `git` with `winget` when missing
+- clones or updates the repo into `%LOCALAPPDATA%\dumpgpt-desktop`
+- installs dependencies
+- builds the app
+- launches DumpGPT from PowerShell
+
+### npm install
+
+```bash
+npm install -g dumpgpt-desktop
+dumpgpt
+```
+
+This npm path is best treated as an open-source source/runtime install, not as a replacement for signed macOS or Windows binaries.
+
 ## What It Supports
 
 - Dedicated external Chrome popups for ChatGPT and Claude
@@ -40,6 +94,7 @@ npm install
 npm run dev
 npm test
 npm run build
+npm start
 ```
 
 ## Distribution

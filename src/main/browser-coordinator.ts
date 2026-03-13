@@ -925,6 +925,15 @@ function findExecutablesOnPath(names: string[]): string[] {
 }
 
 function findPidsListeningOnPort(port: number): number[] {
+  if (process.platform === 'win32') {
+    const result = spawnSync('netstat', ['-ano', '-p', 'tcp'], { encoding: 'utf8' });
+    if (result.status !== 0 || !result.stdout.trim()) {
+      return [];
+    }
+
+    return parseWindowsNetstatPids(result.stdout, port);
+  }
+
   const result = spawnSync('lsof', ['-ti', `tcp:${port}`], { encoding: 'utf8' });
   if (result.status !== 0 || !result.stdout.trim()) {
     return [];
@@ -938,7 +947,21 @@ function findPidsListeningOnPort(port: number): number[] {
 
 function listProcesses(): ProcessInfo[] {
   if (process.platform === 'win32') {
-    return [];
+    const result = spawnSync(
+      'powershell.exe',
+      [
+        '-NoProfile',
+        '-Command',
+        'Get-CimInstance Win32_Process | Select-Object ProcessId,CommandLine | ConvertTo-Json -Compress',
+      ],
+      { encoding: 'utf8' },
+    );
+
+    if (result.status !== 0 || !result.stdout.trim()) {
+      return [];
+    }
+
+    return parseWindowsProcessList(result.stdout);
   }
 
   const result = spawnSync('ps', ['-axww', '-o', 'pid=,command='], { encoding: 'utf8' });
@@ -980,6 +1003,59 @@ async function waitForProcessExit(pids: number[], timeoutMs: number): Promise<vo
       return;
     }
     await delay(100);
+  }
+}
+
+export function parseWindowsNetstatPids(output: string, port: number): number[] {
+  const pids = new Set<number>();
+  const lines = output.split(/\r?\n/);
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line.startsWith('TCP')) {
+      continue;
+    }
+
+    const columns = line.split(/\s+/);
+    if (columns.length < 5) {
+      continue;
+    }
+
+    const localAddress = columns[1] ?? '';
+    const pidValue = columns.at(-1) ?? '';
+    if (!localAddress.endsWith(`:${port}`)) {
+      continue;
+    }
+
+    const pid = Number.parseInt(pidValue, 10);
+    if (Number.isFinite(pid)) {
+      pids.add(pid);
+    }
+  }
+
+  return [...pids];
+}
+
+export function parseWindowsProcessList(output: string): ProcessInfo[] {
+  try {
+    const parsed = JSON.parse(output) as
+      | { ProcessId?: number; CommandLine?: string | null }
+      | Array<{ ProcessId?: number; CommandLine?: string | null }>;
+    const rows = Array.isArray(parsed) ? parsed : [parsed];
+
+    return rows
+      .map((row): ProcessInfo | null => {
+        const pid = Number.parseInt(String(row?.ProcessId ?? ''), 10);
+        const command = row?.CommandLine?.trim();
+        if (!Number.isFinite(pid) || !command) {
+          return null;
+        }
+
+        return { pid, command };
+      })
+      .filter((row): row is ProcessInfo => Boolean(row));
+  } catch {
+    return [];
   }
 }
 
