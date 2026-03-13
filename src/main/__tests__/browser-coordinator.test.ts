@@ -1,18 +1,21 @@
 import { describe, expect, it } from 'vitest';
+import { join } from 'node:path';
 import { collectManagedProviderProcessIds } from '../browser-coordinator';
 import { parseWindowsNetstatPids, parseWindowsProcessList } from '../browser-coordinator';
 
 describe('browser coordinator startup cleanup', () => {
   it('matches only managed provider Chrome processes', () => {
     const userDataPath = '/tmp/dumpgpt-user-data';
+    const claudeProfileDir = join(userDataPath, 'claude-chrome-profile');
+    const chatgptProfileDir = join(userDataPath, 'chatgpt-chrome-profile');
     const processIds = collectManagedProviderProcessIds(userDataPath, [
       {
         pid: 101,
-        command: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --remote-debugging-port=9332 --user-data-dir=${userDataPath}/claude-chrome-profile --app=https://claude.ai`,
+        command: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --remote-debugging-port=9332 --user-data-dir=${claudeProfileDir} --app=https://claude.ai`,
       },
       {
         pid: 102,
-        command: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --remote-debugging-port=9331 --user-data-dir=${userDataPath}/chatgpt-chrome-profile --app=https://chatgpt.com`,
+        command: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --remote-debugging-port=9331 --user-data-dir=${chatgptProfileDir} --app=https://chatgpt.com`,
       },
       {
         pid: 103,
@@ -20,7 +23,7 @@ describe('browser coordinator startup cleanup', () => {
       },
       {
         pid: 104,
-        command: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --user-data-dir=${userDataPath}/claude-chrome-profile --app=https://claude.ai`,
+        command: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --user-data-dir=${claudeProfileDir} --app=https://claude.ai`,
       },
       {
         pid: 105,
@@ -33,10 +36,11 @@ describe('browser coordinator startup cleanup', () => {
 
   it('deduplicates processes matched by both port and profile directory', () => {
     const userDataPath = '/tmp/dumpgpt-user-data';
+    const claudeProfileDir = join(userDataPath, 'claude-chrome-profile');
     const processIds = collectManagedProviderProcessIds(userDataPath, [
       {
         pid: 201,
-        command: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --remote-debugging-port=9332 --user-data-dir=${userDataPath}/claude-chrome-profile --app=https://claude.ai`,
+        command: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --remote-debugging-port=9332 --user-data-dir=${claudeProfileDir} --app=https://claude.ai`,
       },
     ]);
 
